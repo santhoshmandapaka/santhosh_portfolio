@@ -234,3 +234,48 @@ document.addEventListener("DOMContentLoaded", () => {
     yearElement.textContent = new Date().getFullYear();
   }
 });
+/* ---------------------------------------
+     9. Certificate Preview Modal & File Check
+     --------------------------------------- */
+  const certModal = document.getElementById("cert-modal");
+  const certBackdrop = document.getElementById("cert-modal-backdrop");
+  const certCloseBtn = document.getElementById("cert-modal-close");
+  const certFrame = document.getElementById("cert-modal-frame");
+  const certTitle = document.getElementById("cert-modal-title");
+  const certModalDownload = document.getElementById("cert-modal-download");
+
+  function closeCertModal() {
+    if (!certModal) return;
+    certModal.classList.remove("open");
+    certModal.setAttribute("aria-hidden", "true");
+    if (certFrame) certFrame.src = "";
+  }
+
+  document.querySelectorAll(".cert-preview-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.getAttribute("data-cert-src");
+      const title = btn.getAttribute("data-cert-title") || "Certificate Preview";
+      const downloadLink = btn.closest(".cert-card")?.querySelector(".cert-download-btn");
+
+      if (!certModal || !certFrame || !src) return;
+      certTitle.textContent = title;
+      certFrame.src = src;
+
+      if (certModalDownload && downloadLink) {
+        certModalDownload.href = src;
+        certModalDownload.setAttribute("download", downloadLink.getAttribute("download") || "certificate.pdf");
+      }
+
+      certModal.classList.add("open");
+      certModal.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  if (certBackdrop) certBackdrop.addEventListener("click", closeCertModal);
+  if (certCloseBtn) certCloseBtn.addEventListener("click", closeCertModal);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && certModal?.classList.contains("open")) {
+      closeCertModal();
+    }
+  });
