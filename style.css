@@ -1178,3 +1178,100 @@ ul {
     padding: 4.2rem 0;
   }
 }
+/* =========================================
+   CERTIFICATE DOWNLOAD & PREVIEW MODAL
+   ========================================= */
+.cert-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-card p {
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.cert-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cert-actions .btn {
+  flex: 1;
+  width: auto;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.cert-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.cert-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cert-modal-header,
+.cert-modal-footer {
+  padding: 1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.cert-modal-footer {
+  border-bottom: none;
+  border-top: 1px solid var(--border-glass);
+  justify-content: flex-end;
+}
+
+.cert-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cert-modal-body {
+  height: min(65vh, 560px);
+  background: var(--bg-secondary);
+}
+
+.cert-modal-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
